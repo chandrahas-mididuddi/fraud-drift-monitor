@@ -1,0 +1,23 @@
+# Fraud monitor configuration. All values are demo thresholds tuned
+# against the synthetic stream in data/ — not fitted on real fraud data.
+
+# Scoring decision thresholds (score is 0-1).
+thresholds:
+  review_score: 0.4
+  decline_score: 0.7
+
+# PSI interpretation thresholds (standard practice).
+psi:
+  stable_max: 0.1
+  warning_max: 0.25
+
+# A feature is stale when it has not been written for this long.
+freshness:
+  max_age_seconds: 3600
+
+# In-memory broker partitions for the synthetic stream.
+broker:
+  partitions: 3
+
+# Reference distribution for PSI drift (synthetic fixture).
+reference_file: data/reference_transactions.csv
